@@ -1,0 +1,1200 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", sans-serif;
+}
+body{
+    overflow-x: hidden;
+}
+:root{
+    --main-color: #220082;
+    --second-color: #336aea;
+    --primary-color: #0D47A1; /* A deep, official blue */
+    --secondary-color: #1565C0; /* A slightly lighter blue for accents */
+    --light-bg-color: #F8F9FA; /* A very light grey for backgrounds */
+    --text-color: #333333;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+}
+.w-70{
+    width: 70% !important;
+}
+.h-70{
+    height: 70% !important;
+}
+.bg-main{
+    background-color: var(--main-color) !important;
+}
+/* Header */
+.logo{
+    object-fit: cover;
+    height: fit-content;
+}
+
+#header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px;
+    /* background-color: #000000; */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+#navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0 !important;
+}
+#navbar li{
+    list-style-type: none;
+    padding: 0 20px;
+    position: relative;
+}
+#navbar li a{
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000000;
+    transition: 0.3s ease;
+}
+#navbar li a:hover,
+#navbar li a.active{
+    color: var(--main-color);
+}
+#navbar li a.active::after,
+#navbar li a:hover::after{
+    content: "";
+    width: 30%;
+    height: 2px;
+    background: var(--main-color);
+    position: absolute;
+    bottom: -4px;
+    left: 20px;
+}
+#mobile,
+#close{
+    display: none;
+    align-items: center;
+}
+/* Navbar Responcive */
+@media (max-width:1040px){
+    #header{
+        padding: 10px;
+    }
+    #navbar{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        position: fixed;
+        top: 0;
+        right: -300px;
+        height: 100vh;
+        width: 300px;
+        background-color: #ffffff;
+        box-shadow: 0 40px 60px rgba(0, 0, 0, 0.1);
+        padding: 80px 0 0 10px;
+        transition: 0.3s;
+        z-index: 99999;
+    }
+    #navbar.active{
+        right: 0px;
+    }
+    #navbar li{
+        margin-bottom: 25px;
+    }
+    #mobile{
+        display: flex;
+        align-items: center;
+    }
+    #mobile i{
+        color: var(--main-color);
+        font-size: 24px;
+    }
+    #close{
+        display: block;
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        color: var(--main-color);
+        font-size: 24px
+    }
+    #cart_bag{
+        display: none;
+    }
+}
+/* Add some spacing and alignment to the dropdown icon */
+#navbar .dropdown a {
+    display: flex;
+    align-items: center;
+}
+
+#navbar .dropdown a i {
+    margin-left: 10px;
+    font-size: 14px; /* Adjust size as needed */
+    transition: transform 0.3s ease; /* For rotation effect */
+}
+
+/* Rotate the icon when dropdown is active */
+#navbar .dropdown.active a i {
+    transform: rotate(180deg); /* Rotate icon 180 degrees when active */
+}
+
+/* Dropdown menu styling */
+#navbar .dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #3d3d3d;
+    padding: 10px 0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    width: fit-content;
+    z-index: 999;
+}
+
+#navbar .dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+#navbar .dropdown-menu li {
+    list-style-type: none;
+    padding: 8px 20px;
+}
+
+#navbar .dropdown-menu li a {
+    color: var(--main-color);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s ease;
+}
+
+#navbar .dropdown-menu li a:hover {
+    color: var(--main-color);
+}
+.login-btn{
+    background-color: var(--main-color);
+    color: #000000 !important;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: 5.3s !important;
+}
+.login-btn:hover{
+    background-color: #f0c400;
+    color: #ffffff !important;
+    box-shadow: 0px 0px 60px 15px #f0c400;
+    transition: 0.3s !important;
+}
+.login-btn:hover::after{
+    content: "";
+    width: 0% !important;
+    height: 0px !important;
+    background: var(--main-color) !important;
+    position: absolute !important;
+    bottom: -4px !important;
+    left: 20px !important;
+}
+/* Header */
+
+/* Banner Start */
+.banner{
+    background: linear-gradient(var(--main-color), var(--second-color));
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.banner-image{
+    height: 400px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 20px 3px black;
+}
+.banner h1{
+    font-size: 60px;
+    font-weight: 700;
+}
+ /* Styling for carousel navigation arrows */
+        .owl-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            box-sizing: border-box;
+            pointer-events: none; /* Allows clicks to go through the container */
+        }
+        .owl-nav button {
+            pointer-events: auto; /* Re-enable pointer events for buttons */
+            background: rgba(0,0,0,0.5) !important;
+            color: white !important;
+            border-radius: 50% !important;
+            width: 50px;
+            height: 50px;
+            font-size: 2rem !important;
+            line-height: 1 !important;
+        }
+        .owl-nav .owl-prev {
+             margin-left: -70px; /* Adjust position */
+        }
+        .owl-nav .owl-next {
+            margin-right: -70px; /* Adjust position */
+        }
+.student-login{
+    background-color: #00aeff;
+    border-radius: 15px;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease-in-out; /* Smooth transition for scaling */
+    cursor: pointer;
+}
+.service{
+    background-color: aliceblue;
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+/* You can add this CSS to your stylesheet */
+.arrow-icon {
+    transform: rotate(-45deg);
+    transition: transform 0.3s ease;
+    transform-origin: center;
+}
+
+.student-login:hover .arrow-icon {
+    transform: rotate(0deg);
+}
+
+/* Optional: To align it better with the text */
+.arrow-container {
+    display: inline-block;
+}
+.student-login:hover {
+    transform: scale(1.1); /* Makes the box 10% bigger on hover */
+    background-color: #00547b;
+    transition: transform 0.3s ease-in-out; /* Smooth transition for scaling */
+
+}
+
+.news-widget {
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0px 0px 20px 3px black;
+  }
+
+  .news-header {
+    background-color: var(--main-color);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 5px;
+  }
+
+  .news-container {
+    height: 350px; /* Adjust height to show a few news items at once */
+    padding: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .news-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    position: relative;
+  }
+
+  .news-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .news-list li:last-child {
+    border-bottom: none;
+  }
+
+  .news-list a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: color 0.3s;
+  }
+
+  .news-list a:hover {
+    color: var(--second-color);
+  }
+
+
+
+.how-to-apply-section {
+    padding: 60px 0;
+    background-color: var(--light-bg-color);
+}
+/* --- Flex Container for Steps and Arrows --- */
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Align items to the top */
+            position: relative;
+        }
+        
+        .step-item {
+            flex: 1;
+            max-width: 22%; /* Each card takes up space */
+            position: relative;
+        }
+
+        /* --- Original Step Card Styling (Preserved) --- */
+        .step-card {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--primary-color);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 8px;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            z-index: 1;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .step-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: color 0.3s ease-in-out 0.1s;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            transition: color 0.3s ease-in-out 0.1s;
+        }
+
+        .step-card h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            transition: color 0.3s ease-in-out 0.1s;
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease-in-out 0.1s;
+        }
+
+        .step-content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- Hover Effect (Preserved) --- */
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background-color: var(--secondary-color);
+            z-index: -1;
+            transition: height 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .step-card:hover::before {
+            height: 100%;
+        }
+
+        .step-card:hover .step-icon,
+        .step-card:hover h5,
+        .step-card:hover p {
+            color: #fff;
+        }
+
+        .step-card:hover .step-number {
+            color: #ffffff;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* --- NEW: Arrow Styling --- */
+        .steps-arrow {
+            flex: 0 0 8%; /* Let the arrow take up a small, fixed space */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 200px; /* Ensure there's enough height for the curve */
+        }
+        
+        .steps-arrow svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .steps-arrow .arrow-path {
+            fill: none;
+            stroke: #b0c4de;
+            stroke-width: 2.5;
+            stroke-dasharray: 6, 4; /* Creates a dashed line */
+            stroke-linecap: round;
+        }
+        
+        .steps-arrow .arrow-head {
+            fill: #b0c4de;
+        }
+        
+        /* Specific alignment for arrows */
+        .arrow-top {
+            align-self: flex-start; /* Aligns to the top of the flex container */
+            padding-top: 40px;
+        }
+
+        .arrow-bottom {
+            align-self: flex-end; /* Aligns to the bottom */
+            padding-bottom: 72px;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 991.98px) {
+            .steps-container {
+                flex-direction: column; /* Stack items vertically */
+                align-items: center;
+                gap: 30px; /* Add space between stacked items */
+            }
+
+            .step-item {
+                width: 80%; /* Give items a max-width on mobile */
+                max-width: 400px;
+            }
+
+            .steps-arrow {
+                display: none; /* Hide arrows on mobile */
+            }
+        }
+.what_do_after_recive{
+    .content-wrapper {
+        max-width: 896px; /* equivalent to max-w-4xl */
+        max-height: 90vh; /* Constrain the overall height */
+        display: flex;
+    }
+    /* Custom styles for the scrollable content area */
+    .content-container {
+        overflow-y: auto; /* Enable vertical scroll on content */
+    }
+    /* Custom scrollbar */
+    .content-container::-webkit-scrollbar {
+        width: 8px;
+    }
+    .content-container::-webkit-scrollbar-track {
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+    .content-container::-webkit-scrollbar-thumb {
+        background: #dee2e6;
+        border-radius: 10px;
+    }
+    .content-container::-webkit-scrollbar-thumb:hover {
+        background: #ced4da;
+    }
+    .icon {
+        width: 1.5rem; /* h-6 w-6 */
+        height: 1.5rem; /* h-6 w-6 */
+    }
+}
+.faq{
+    .faq-container {
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-header h2 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #212529;
+        }
+
+        .faq-header p {
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
+
+        /* Accordion Customization */
+        .accordion-item {
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .accordion-item:hover {
+             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+
+        .accordion-button {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #343a40;
+            background-color: #fff;
+            border-radius: 0.5rem !important;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--main-color);
+            background-color: #f8f9fa;
+            box-shadow: none;
+        }
+        
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+            border-color: #86b7fe;
+        }
+
+        .accordion-button::after {
+            /* Using Bootstrap's default icon, which is similar */
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            background-color: #fff;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            color: #495057;
+            line-height: 1.6;
+        }
+}
+.testimonial{
+    .testimonial-card {
+            background-image: linear-gradient(to bottom right, var(--main-color), var(--second-color));
+        }
+
+        .avatar-container {
+            width: 96px;
+            height: 96px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-nav {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .btn-nav:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .stat-number {
+            color: var(--main-color);
+        }
+
+        .fade-out {
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .fade-in {
+            opacity: 1;
+            transition: opacity 0.3s ease-in;
+        }
+}
+.action-buttons-area {
+    padding: 50px 0;
+    background-color: var(--light-bg-color);
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+.button-10 {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  outline: none;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 0.75rem;
+  transform-style: preserve-3d;
+  transition: transform 160ms cubic-bezier(.0,.0,.58,1),
+              background 160ms cubic-bezier(.0,.0,.58,1);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.button-10::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translate3d(0, 0.75em, -1em);
+  transition: transform 160ms cubic-bezier(.0,.0,.58,1),
+              box-shadow 160ms cubic-bezier(.0,.0,.58,1);
+  z-index: -1;
+}
+
+.button-10:hover {
+  transform: translateY(0.25em);
+}
+.button-10:hover::before {
+  transform: translate3d(0, 0.5em, -1em);
+}
+.button-10:active {
+  transform: translateY(0.75em);
+}
+.button-10:active::before {
+  transform: translate3d(0, 0, -1em);
+}
+
+/* Variant A — Soft Lavender */
+.button-10 {
+    width: 100%;
+    text-align: center;
+  color: #220082;
+  background: #a1ceff;
+  border: 2px solid var(--primary-color);
+}
+.button-10::before {
+  background: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--primary-color), 0 0.625em 0 0 var(--main-color);
+}
+.button-10:hover {
+  background: var(--second-color);
+  color: #fff;
+}
+.button-10:hover::before {
+  box-shadow: 0 0 0 2px var(--primary-color), 0 0.5em 0 0 var(--main-color);
+}
+
+
+.action-button .button-text {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.action-button .arrow-icon {
+    transition: transform 0.3s ease;
+}
+.action-button:hover .arrow-icon {
+    transform: translateX(5px);
+}
+/* --- Keyframe Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 8px var(--soft-glow-color);
+    }
+    50% {
+        box-shadow: 0 0 20px var(--glow-color);
+    }
+}
+
+
+/* --- Staggered Column Entry Animation --- */
+.footer-col {
+    opacity: 0; /* Initially hidden */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+/* Delay each column for a staggered effect */
+.footer-col:nth-child(1) { animation-delay: 0.2s; }
+.footer-col:nth-child(2) { animation-delay: 0.4s; }
+.footer-col:nth-child(3) { animation-delay: 0.6s; }
+
+
+/* --- Heading with Animated Underline --- */
+.footer-heading {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    transition: color 0.3s ease;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.footer-heading:hover {
+    color: #fff !important;
+}
+
+.footer-heading:hover::after {
+    width: 100%;
+}
+
+
+/* --- Mail ID Link Hover Effect --- */
+.footer-link {
+    transition: all 0.3s ease;
+}
+.footer-link:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 5px var(--soft-glow-color);
+}
+
+
+/* --- Contact List Item Hover Effect --- */
+.footer-contact-item {
+    margin-bottom: 1rem;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: transparent;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-contact-item:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+    transform: translateX(10px);
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.2);
+}
+
+.footer-contact-item .icon-circle {
+    width: 32px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    /* Apply the pulsing animation */
+    animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.footer-contact-item:hover .icon-circle {
+    background-color: var(--primary-color);
+    transform: scale(1.15);
+    /* Make the animation more intense on hover */
+    animation-duration: 1s; 
+}
+
+.footer-contact-item:hover .icon-circle i {
+    color: #ffffff !important;
+}
+
+
+/* --- Social Media Icon Hover Effect --- */
+.footer-social-link {
+    color: #adb5bd;
+    font-size: 1.25rem;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.footer-social-link:hover {
+    color: var(--primary-color);
+    transform: translateY(-5px) scale(1.2);
+    text-shadow: 0 0 15px var(--glow-color); /* Glow effect for icons */
+}
+
+
+/* --- Logo Hover Effect --- */
+.footer-logo {
+    position: relative;
+    overflow: hidden; /* Important for the light effect */
+}
+
+.footer-logo img {
+    transition: transform 0.4s ease;
+}
+
+.footer-logo:hover img {
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+/*
+==================================================================
+    FOOTER ANIMATION STYLES
+==================================================================
+*/
+
+/* General transition for a smoother look */
+.footer-logo img, .footer-heading, .footer-link, .footer-contact-item, .footer-contact-item .icon-circle, .footer-social-link {
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Heading Hover Effect --- */
+.footer-heading:hover {
+    color: #0d6efd !important; /* Bootstrap primary color */
+}
+
+/* --- Mail ID Link Hover Effect --- */
+.footer-link:hover {
+    color: #ffffff !important;
+    text-decoration: underline !important;
+}
+
+
+/* --- Contact List Item Hover Effect --- */
+.footer-contact-item {
+    margin-bottom: 1rem;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.footer-contact-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(10px);
+}
+
+.footer-contact-item .icon-circle {
+    width: 32px;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0; /* Prevents the circle from shrinking */
+}
+
+/* --- Icon Animation on Hover --- */
+.footer-contact-item:hover .icon-circle {
+    background-color: #0d6efd; /* Bootstrap primary color */
+    transform: scale(1.15) rotate(-15deg);
+}
+
+.footer-contact-item:hover .icon-circle i {
+    color: #ffffff !important; /* Change icon color to white on hover */
+}
+
+
+/* --- Social Media Icon Hover Effect --- */
+.footer-social-link {
+    color: #adb5bd; /* A muted gray color */
+    font-size: 1.25rem;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    display: inline-block; /* Necessary for transform to work */
+}
+
+.footer-social-link:hover {
+    color: #0d6efd; /* Bootstrap primary color */
+    transform: translateY(-5px); /* Lifts the icon up */
+}
+
+/* --- Logo Hover Effect --- */
+.footer-logo img:hover {
+    opacity: 0.9;
+    transform: scale(1.03);
+}
+/* Banner End */
+
+.main_class{
+    position: relative;
+}
+.empowering_minority_student{
+    background-color: white;
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+
+.sticky{
+    position: sticky;
+    top: 0;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+    display: flex;
+}
+.how-to-apply-section{
+    background-color: white;
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+.testimonial{
+    background-color: white;
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+
+
+.services-section-two{
+    background-color: #ffffff;
+    box-shadow: 0px 0px 8px 1px var(--main-color);
+}
+.serrvice-area{
+    padding: 43px 0px;
+}
+.service-block-one{
+    position: relative;
+    display: inline-flex;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1;
+    overflow: hidden;
+    width: 100%;
+    padding: 42px 30px 42px 30px;
+    background-color: #ffffff;
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease;
+}
+.service-block-one:before{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: '';
+    transform: scaleY(0.0);
+    transform-origin: top;
+    transition: .5s;
+    z-index: -1;
+    background-color: var(--primary-color);
+}
+.service-block-one:hover:before{
+    transform: scaleX(1.0);
+}
+.service-block-one .icon-box{
+    width: 70px;
+    height: 70px;
+    font-size: 35px;
+    line-height: 80px;
+    text-align: center;
+    border-radius: 50%;
+    margin-right: 20px;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease; 
+}
+.service-block-one:hover .icon-box{
+    color: var(--primary-color);
+    background-color: #ffffff;
+}
+.service-block-one .content-box{
+    width: 82%;
+}
+.service-block-one h5 a{
+    display: inline-block;
+    color: var(--title-color);
+    margin-bottom: 5px;
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease; 
+}
+.service-block-one:hover h5 a{
+    color: #ffffff;
+}
+.service-block-one p{
+    color: var(--paragraph-color);
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease;
+}
+.service-block-one:hover p{
+    color: #ffffff;
+}
+/* End Service Block One */
+
+/* Service Tab Block*/
+.tab-buttons{
+    background-color: aliceblue;
+    padding: 10px;
+    box-shadow: 0px 0px 5px 2px var(--main-color);
+}
+.tab-buttons .tab-btn{
+    position: relative;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 30px;
+    width: 100%;
+    font-weight: 500;
+    padding: 20px 40px;
+    margin-bottom: 15px;
+    letter-spacing: 0.1em;
+    align-items: center;
+    display: inline-flex;
+    z-index: 1;
+    color: var(--title-color);
+    text-transform: uppercase;
+    font-family: var(--poppins);
+    background: #ffffff;
+    border: 1px solid var(--grey-color-one);
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease;
+    border: 1px solid var(--main-color);
+}
+.tab-buttons .tab-btn:before{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    content: '';
+    z-index: -1;
+    transition: .8s;
+    background-color: var(--primary-color);
+}
+.tab-buttons .tab-btn:hover,
+.tab-buttons .tab-btn.active-btn{
+    color: #ffffff;
+}
+.tab-buttons .tab-btn:hover:before,
+.tab-buttons .tab-btn.active-btn:before{
+    width: 100%;
+}
+.tab-buttons .tab-btn i{
+    font-size: 35px;
+    margin-right: 30px;
+    color: var(--primary-color);
+    transition: .8s;
+}
+.tab-buttons .tab-btn:hover i,
+.tab-buttons .tab-btn.active-btn i{
+    color: #ffffff;
+}
+.tabs-content{
+    height: 100%;
+}
+.tabs-content .tab {
+    display: none;
+    background-color: #ffffff;
+    transform: scale(0.7,0.7) translateY(0px);
+    transition: all 900ms ease;
+    -moz-transition: all 900ms ease;
+    -webkit-transition: all 900ms ease;
+    -ms-transition: all 900ms ease;
+    -o-transition: all 900ms ease;
+    height: 100%;
+}
+.tabs-content .tab.active-tab {
+    display: block;
+    transform: scale(1) translateY(0px);
+}
+.tabs-content .tab-box{   
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0px 0px 5px 2px var(--main-color);
+}
+.tabs-content .tab-box .tab-content{    
+    width: 100%;
+    padding: 50px;
+    height: 100%;
+}
+.tabs-content .tab-box .tab-content h3{    
+    position: relative;
+    margin-bottom: 20px;
+    color: var(--title-color);
+}
+.tabs-content .tab-box .tab-content h3:before{    
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 1px;
+    content: '';
+    background-color: var(--primary-color);
+}
+.tabs-content .tab-box .tab-content p{
+    color: var(--paragraph-color);
+}
+.tabs-content .tab-box .tab-content .bold-text{
+    font-weight: 600;
+    margin-bottom: 10px;    
+}
+.tabs-content .tab-box .tab-content .link-btn{
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 52px;
+    height: 52px;
+    border-radius: 5px;
+    background-color: var(--title-color);
+    clip-path: polygon(0% 100%, 100% 0%, 100% 100%, 0% 100%, 0% 0%);
+    transition:all 500ms ease;
+    -moz-transition:all 500ms ease;
+    -webkit-transition:all 500ms ease;
+    -ms-transition:all 500ms ease;
+    -o-transition:all 500ms ease;
+}
+.tabs-content .tab-box .tab-content .link-btn:hover{
+    background-color: var(--primary-color);
+}
+.tabs-content .tab-box .tab-content .link-btn a{
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    text-align: center;
+    line-height: 24px;
+    display: inline-block;
+    color: #ffffff;
+}
+.tabs-content .tab-box .tab-content .link-btn:hover a{
+    color: #ffffff;
+}
+/* End Service Tab Block*/
